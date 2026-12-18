@@ -75,7 +75,7 @@ Get-Content sql\04_verification.sql | & "C:\xampp\mysql\bin\mysql.exe" -u root
 ## Report and video
 
 **Report:** [B103_Report.docx](B103_Report.docx)  
-**Video:** [video description.mp4](video%20description.mp4)
+**Video:** [OneDrive recording](https://gismauniversity-my.sharepoint.com/:v:/g/personal/shaurya_malik_gisma-student_com/IQA7iDjy7Ec_Q61Yp5en-Zq8Ado3BKbNpOyv5Rv4EuiZlMc?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0**Video:** [video description.mp4](video%20description.mp4)e=TpkRFP) (a copy is also in the repo: [video description.mp4](video%20description.mp4))
 
 ## Academic integrity and AI disclosure
 
