@@ -1,0 +1,7 @@
+# Local tooling
+.DS_Store
+Thumbs.db
+*.log
+
+# Keep generated evidence; ignore ad-hoc exports
+*.tmp

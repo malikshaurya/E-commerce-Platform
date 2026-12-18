@@ -1,0 +1,18 @@
+﻿=== Q06 with idx_orders_customer_date ===
++------+--------------+-------+-------+------------------------------------------+--------------------------+---------+------+------+------------------------------+
+| id   | select_type  | table | type  | possible_keys                            | key                      | key_len | ref  | rows | Extra                        |
++------+--------------+-------+-------+------------------------------------------+--------------------------+---------+------+------+------------------------------+
+|    1 | PRIMARY      | c     | index | NULL                                     | email                    | 482     | NULL | 15   | Using where; Using index     |
+|    2 | MATERIALIZED | o     | index | idx_orders_customer_date,idx_orders_date | idx_orders_customer_date | 9       | NULL | 30   | Using where; Using index     |
+|    3 | SUBQUERY     | NULL  | NULL  | NULL                                     | NULL                     | NULL    | NULL | NULL | Select tables optimized away |
++------+--------------+-------+-------+------------------------------------------+--------------------------+---------+------+------+------------------------------+
+
+=== Q06 with idx_orders_customer_date ignored ===
++------+--------------+-------+-------+-----------------+-------+---------+------+------+------------------------------+
+| id   | select_type  | table | type  | possible_keys   | key   | key_len | ref  | rows | Extra                        |
++------+--------------+-------+-------+-----------------+-------+---------+------+------+------------------------------+
+|    1 | PRIMARY      | c     | index | NULL            | email | 482     | NULL | 15   | Using where; Using index     |
+|    2 | MATERIALIZED | o     | ALL   | idx_orders_date | NULL  | NULL    | NULL | 30   | Using where                  |
+|    3 | SUBQUERY     | NULL  | NULL  | NULL            | NULL  | NULL    | NULL | NULL | Select tables optimized away |
++------+--------------+-------+-------+-----------------+-------+---------+------+------+------------------------------+
+

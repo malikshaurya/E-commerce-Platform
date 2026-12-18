@@ -1,0 +1,56 @@
+Project b103_ecommerce {
+  database_type: 'MySQL'
+  Note: 'E-commerce database — B103 individual project'
+}
+
+Table categories {
+  category_id int [pk, increment]
+  name varchar(50) [not null, unique]
+  description varchar(255)
+}
+
+Table products {
+  product_id int [pk, increment]
+  category_id int [not null, ref: > categories.category_id]
+  sku varchar(20) [not null, unique]
+  name varchar(100) [not null]
+  unit_price decimal(10,2) [not null]
+  stock_qty int [not null, default: 0]
+  reorder_level int [not null, default: 5]
+}
+
+Table customers {
+  customer_id int [pk, increment]
+  first_name varchar(50) [not null]
+  last_name varchar(50) [not null]
+  email varchar(120) [not null, unique]
+  phone varchar(20)
+  created_at datetime [not null]
+}
+
+Table orders {
+  order_id bigint [pk, increment]
+  customer_id int [not null, ref: > customers.customer_id]
+  order_date datetime [not null]
+  status enum [not null, default: 'pending', note: 'pending, paid, shipped, cancelled']
+}
+
+Table order_items {
+  order_id bigint [not null, ref: > orders.order_id]
+  product_id int [not null, ref: > products.product_id]
+  quantity int [not null]
+  unit_price decimal(10,2) [not null, note: 'Price at time of sale']
+
+  indexes {
+    (order_id, product_id) [pk]
+  }
+}
+
+Table payments {
+  payment_id bigint [pk, increment]
+  order_id bigint [not null, ref: > orders.order_id]
+  paid_at datetime [not null]
+  amount decimal(10,2) [not null]
+  method enum [not null, note: 'card, paypal, bank_transfer']
+  status enum [not null, default: 'completed', note: 'completed, failed, refunded']
+}

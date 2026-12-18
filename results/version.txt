@@ -1,0 +1,2 @@
+﻿server_version
+10.4.32-MariaDB

@@ -1,0 +1,23 @@
+﻿=== T01_duplicate_email ===
+ERROR 1062 (23000): Duplicate entry 'aisha.khan@example.com' for key 'email'
+exit code: 1 (expected rejection)
+
+=== T02_bad_category_fk ===
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails
+(`b103_ecommerce`.`products`, CONSTRAINT `fk_products_category` FOREIGN KEY (`category_id`)
+REFERENCES `categories` (`category_id`) ON UPDATE CASCADE)
+exit code: 1 (expected rejection)
+
+=== T03_zero_quantity ===
+ERROR 4025 (23000): CONSTRAINT `chk_items_quantity` failed for `b103_ecommerce`.`order_items`
+exit code: 1 (expected rejection; MySQL reports 3819)
+
+=== T04_negative_price ===
+ERROR 4025 (23000): CONSTRAINT `chk_products_price` failed for `b103_ecommerce`.`products`
+exit code: 1 (expected rejection; MySQL reports 3819)
+
+=== T05_delete_used_category ===
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails
+(`b103_ecommerce`.`products`, CONSTRAINT `fk_products_category` FOREIGN KEY (`category_id`)
+REFERENCES `categories` (`category_id`) ON UPDATE CASCADE)
+exit code: 1 (expected rejection)
